@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBSE Class 10 English Grammar Quiz</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #d4fc79, #96e6a1);
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1c2833;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .info-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #2e4053;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 85%;
+      max-width: 950px;
+      margin: 25px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.25);
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #1c2833;
+    }
+
+    .options label {
+      display: block;
+      background: #ecf0f1;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .options label:hover {
+      background: #d5f5e3;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 18px;
+      margin: 8px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .prev-btn {
+      background: #f39c12;
+      color: white;
+    }
+
+    .next-btn {
+      background: #3498db;
+      color: white;
+    }
+
+    .submit-btn {
+      background: #27ae60;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+
+    #resultBox {
+      display: none;
+      background: #f4f6f7;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    .correct {
+      color: green;
+      font-weight: bold;
+    }
+
+    .wrong {
+      color: red;
+      font-weight: bold;
+    }
+
+    .progress {
+      width: 100%;
+      background: #ddd;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 15px;
+      background: #27ae60;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      background: #1c2833;
+      color: white;
+      padding: 12px;
+      margin-top: 30px;
+    }
+  </style>
+
+</head>
+<body>
+
+<header>📘 CBSE Class 10 English Grammar Quiz</header>
+
+<div class="info-bar">
+  <div>👦 Student: <span id="studentDisplay"></span></div>
+  <div>⏳ Time Left: <span id="time">15:00</span></div>
+</div>
+
+<div class="container">
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="quizBox">
+    <div class="question" id="questionText"></div>
+    <div class="options" id="optionsBox"></div>
+  </div>
+
+  <div class="buttons">
+    <button class="prev-btn" onclick="prevQuestion()">⬅ Previous</button>
+    <button class="next-btn" onclick="nextQuestion()">Next ➡</button>
+    <button class="submit-btn" onclick="submitQuiz()">✅ Submit</button>
+  </div>
+
+  <div id="resultBox"></div>
+
+</div>
+
+<footer>🏆 Olympiad Quiz Portal | CBSE Grammar Practice</footer>
+
+<script>
+  // Fetch student info from welcome page
+  let studentName = localStorage.getItem("studentName");
+  let studentClass = localStorage.getItem("studentClass");
+
+  if (!studentName || !studentClass) {
+    alert("⚠ Please enter your details on Welcome Page first!");
+    window.location.href = "index.html";
+  }
+
+  document.getElementById("studentDisplay").innerText = studentName + " (Class " + studentClass + ")";
+
+  // CBSE Class 10 English Grammar Quiz (15 Questions)
+  const quizData = [
+    { q: "1) Choose the correct sentence:", options: ["He don't like tea.", "He doesn't like tea.", "He didn't likes tea.", "He not like tea."], answer: 1 },
+    { q: "2) Identify the tense: 'She has completed her homework.'", options: ["Present Perfect", "Past Perfect", "Future Perfect", "Simple Present"], answer: 0 },
+    { q: "3) Choose the correct passive voice: 'They are playing football.'", options: ["Football is played by them.", "Football was being played by them.", "Football is being played by them.", "Football has been played by them."], answer: 2 },
+    { q: "4) Fill in the blank: If I ____ rich, I would buy a car.", options: ["am", "was", "were", "be"], answer: 2 },
+    { q: "5) Choose the correct reported speech: He said, 'I am tired.'", options: ["He said that he is tired.", "He said that he was tired.", "He says that he was tired.", "He said he tired."], answer: 1 },
+    { q: "6) Identify the part of speech of the word 'quickly': He ran quickly.", options: ["Noun", "Adjective", "Adverb", "Pronoun"], answer: 2 },
+    { q: "7) Choose the correct option: Neither of the boys ____ present.", options: ["are", "were", "is", "have"], answer: 2 },
+    { q: "8) Choose the correct preposition: She is good ____ mathematics.", options: ["in", "on", "at", "for"], answer: 2 },
+    { q: "9) Fill in the blank: The teacher asked me ____ I had completed my work.", options: ["that", "if", "what", "why"], answer: 1 },
+    { q: "10) Choose the correct conjunction: He is poor ____ honest.", options: ["and", "but", "so", "or"], answer: 0 },
+    { q: "11) Identify the correct article: He is ____ honest man.", options: ["a", "an", "the", "no article"], answer: 1 },
+    { q: "12) Choose the correct form: She ____ to school every day.", options: ["go", "goes", "going", "gone"], answer: 1 },
+    { q: "13) Choose the correct question tag: She is your friend, ____?", options: ["isn't she", "is she", "wasn't she", "was she"], answer: 0 },
+    { q: "14) Choose the correct modal: You ____ respect your elders.", options: ["may", "might", "should", "could"], answer: 2 },
+    { q: "15) Identify the correct indirect speech: He said, 'Where are you going?'", options: ["He asked where I was going.", "He asked where was I going.", "He asked where am I going.", "He asked where you are going."], answer: 0 }
+  ];
+
+  let currentQuestion = 0;
+  let userAnswers = new Array(quizData.length).fill(null);
+
+  function loadQuestion() {
+    const qData = quizData[currentQuestion];
+    document.getElementById("questionText").innerText = qData.q;
+
+    let optionsHTML = "";
+    qData.options.forEach((opt, index) => {
+      const checked = userAnswers[currentQuestion] === index ? "checked" : "";
+      optionsHTML += `
+        <label>
+          <input type="radio" name="option" value="${index}" ${checked}
+          onchange="saveAnswer(${index})">
+          ${opt}
+        </label>
+      `;
+    });
+
+    document.getElementById("optionsBox").innerHTML = optionsHTML;
+
+    // Progress Bar Update
+    let progress = ((currentQuestion + 1) / quizData.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+  }
+
+  function saveAnswer(index) {
+    userAnswers[currentQuestion] = index;
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < quizData.length - 1) {
+      currentQuestion++;
+      loadQuestion();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      loadQuestion();
+    }
+  }
+
+  function submitQuiz() {
+    let confirmSubmit = confirm("Are you sure you want to submit the quiz?");
+    if (!confirmSubmit) return;
+
+    let score = 0;
+    quizData.forEach((q, i) => {
+      if (userAnswers[i] === q.answer) score++;
+    });
+
+    let resultHTML = `
+      <h2>🎉 Quiz Result</h2>
+      <h3>Student: ${studentName} (Class ${studentClass})</h3>
+      <h3>Your Score: ${score} / ${quizData.length}</h3>
+      <hr>
+    `;
+
+    quizData.forEach((q, i) => {
+      let userAnsText = userAnswers[i] !== null ? q.options[userAnswers[i]] : "Not Attempted";
+      let correctText = q.options[q.answer];
+
+      resultHTML += `
+        <p><b>${q.q}</b><br>
+        Your Answer: <span class="${userAnswers[i] === q.answer ? "correct" : "wrong"}">${userAnsText}</span><br>
+        Correct Answer: <span class="correct">${correctText}</span></p><hr>
+      `;
+    });
+
+    document.getElementById("resultBox").innerHTML = resultHTML;
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("quizBox").style.display = "none";
+  }
+
+  // Timer (15 minutes)
+  let totalTime = 15 * 60;
+
+  function startTimer() {
+    const timerInterval = setInterval(() => {
+      let minutes = Math.floor(totalTime / 60);
+      let seconds = totalTime % 60;
+
+      document.getElementById("time").innerText =
+        (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+      totalTime--;
+
+      if (totalTime < 0) {
+        clearInterval(timerInterval);
+        alert("⏰ Time Over! Quiz Auto Submitted.");
+        submitQuiz();
+      }
+    }, 1000);
+  }
+
+  loadQuestion();
+  startTimer();
+</script>
+
+</body>
+</html>

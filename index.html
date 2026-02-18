@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olympiad Quiz Portal - Signup & Login</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .welcome-box {
+      background: white;
+      width: 90%;
+      max-width: 950px;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 34px;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      color: #2980b9;
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .logo {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    .input-area {
+      margin: 20px auto;
+      width: 70%;
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      color: #2c3e50;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+      font-size: 16px;
+    }
+
+    .btn {
+      margin-top: 18px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 200px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    .btn-login {
+      background: #2980b9;
+    }
+
+    .btn-login:hover {
+      background: #1f618d;
+    }
+
+    .btn-signup {
+      background: #27ae60;
+    }
+
+    .btn-signup:hover {
+      background: #1e8449;
+    }
+
+    .btn-logout {
+      background: #e74c3c;
+    }
+
+    .btn-logout:hover {
+      background: #c0392b;
+    }
+
+    .instructions {
+      background: #f4f6f7;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    .instructions h3 {
+      margin-top: 0;
+      color: #e74c3c;
+    }
+
+    .instructions ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 15px;
+      color: #34495e;
+    }
+
+    .error {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .toggle-link {
+      margin-top: 10px;
+      color: #2c3e50;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    #signupForm, #loginForm, #quizForm {
+      display: none;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="welcome-box">
+
+    <div class="logo">🏆</div>
+
+    <h1>Olympiad Quiz Portal</h1>
+    <h2>Signup / Login to Start Quiz</h2>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm">
+      <h2>📝 Create New Account</h2>
+
+      <div class="input-area">
+        <label>👤 Create Username</label>
+        <input type="text" id="signupUsername" placeholder="Enter username">
+
+        <label>🔑 Create Password</label>
+        <input type="password" id="signupPassword" placeholder="Enter password">
+      </div>
+
+      <p class="error" id="signupError">⚠ Please enter valid username and password!</p>
+      <p class="success" id="signupSuccess">✅ Account Created Successfully! Please Login.</p>
+
+      <button class="btn btn-signup" onclick="signupUser()">Sign Up</button>
+
+      <p class="toggle-link" onclick="showLogin()">Already have an account? Login</p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <h2>🔓 Student Login</h2>
+
+      <div class="input-area">
+        <label>👤 Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username">
+
+        <label>🔑 Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+      </div>
+
+      <p class="error" id="loginError">❌ Invalid Username or Password!</p>
+      <p class="success" id="loginSuccess">✅ Login Successful!</p>
+
+      <button class="btn btn-login" onclick="loginUser()">Login</button>
+
+      <p class="toggle-link" onclick="showSignup()">Don't have an account? Sign Up</p>
+    </div>
+
+    <!-- QUIZ FORM AFTER LOGIN -->
+    <div id="quizForm">
+      <h2>🎓 Enter Quiz Details</h2>
+
+      <div class="input-area">
+        <label>👦 Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your full name">
+
+        <label>🏫 Select Class</label>
+        <select id="studentClass">
+          <option value="">-- Select Class --</option>
+          <option value="1">Class 1</option>
+          <option value="2">Class 2</option>
+          <option value="3">Class 3</option>
+          <option value="4">Class 4</option>
+          <option value="5">Class 5</option>
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+      </div>
+
+      <div class="instructions">
+        <h3>📌 Quiz Instructions</h3>
+        <ul>
+          <li>Total Questions: <b>15</b></li>
+          <li>Total Time: <b>15 Minutes</b></li>
+          <li>Each question carries <b>1 mark</b></li>
+          <li>No negative marking</li>
+          <li>Do not refresh the page during quiz</li>
+        </ul>
+      </div>
+
+      <p class="error" id="quizError">⚠ Please enter Student Name and Select Class!</p>
+
+      <button class="btn btn-signup" onclick="startQuiz()">🚀 Start Quiz</button>
+      <button class="btn btn-logout" onclick="logoutUser()">🚪 Logout</button>
+    </div>
+
+    <div class="footer">
+      © 2026 Olympiad Quiz Portal | Designed for Students 📘
+    </div>
+
+  </div>
+
+  <script>
+    // ==============================
+    // SHOW / HIDE FORMS
+    // ==============================
+    function showSignup() {
+      document.getElementById("signupForm").style.display = "block";
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("quizForm").style.display = "none";
+    }
+
+    function showLogin() {
+      document.getElementById("signupForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+      document.getElementById("quizForm").style.display = "none";
+    }
+
+    function showQuizForm() {
+      document.getElementById("signupForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("quizForm").style.display = "block";
+    }
+
+    // ==============================
+    // SIGNUP FUNCTION
+    // ==============================
+    function signupUser() {
+      let username = document.getElementById("signupUsername").value.trim();
+      let password = document.getElementById("signupPassword").value.trim();
+
+      if (username === "" || password === "") {
+        document.getElementById("signupError").style.display = "block";
+        document.getElementById("signupSuccess").style.display = "none";
+        return;
+      }
+
+      // Store credentials in localStorage
+      localStorage.setItem("savedUsername", username);
+      localStorage.setItem("savedPassword", password);
+
+      document.getElementById("signupError").style.display = "none";
+      document.getElementById("signupSuccess").style.display = "block";
+
+      // Clear input
+      document.getElementById("signupUsername").value = "";
+      document.getElementById("signupPassword").value = "";
+
+      setTimeout(() => {
+        showLogin();
+      }, 1200);
+    }
+
+    // ==============================
+    // LOGIN FUNCTION
+    // ==============================
+    function loginUser() {
+      let username = document.getElementById("loginUsername").value.trim();
+      let password = document.getElementById("loginPassword").value.trim();
+
+      let savedUsername = localStorage.getItem("savedUsername");
+      let savedPassword = localStorage.getItem("savedPassword");
+
+      if (username === savedUsername && password === savedPassword) {
+        localStorage.setItem("isLoggedIn", "true");
+
+        document.getElementById("loginError").style.display = "none";
+        document.getElementById("loginSuccess").style.display = "block";
+
+        setTimeout(() => {
+          showQuizForm();
+        }, 800);
+
+      } else {
+        document.getElementById("loginError").style.display = "block";
+        document.getElementById("loginSuccess").style.display = "none";
+      }
+    }
+
+    // ==============================
+    // LOGOUT FUNCTION
+    // ==============================
+    function logoutUser() {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("studentName");
+      localStorage.removeItem("studentClass");
+
+      alert("✅ Logged out successfully!");
+      window.location.reload();
+    }
+
+    // ==============================
+    // START QUIZ FUNCTION
+    // ==============================
+    function startQuiz() {
+      let name = document.getElementById("studentName").value.trim();
+      let cls = document.getElementById("studentClass").value;
+
+      if (name === "" || cls === "") {
+        document.getElementById("quizError").style.display = "block";
+        return;
+      }
+
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+
+      window.location.href = "quiz.html";
+    }
+
+    // ==============================
+    // AUTO LOAD BASED ON LOGIN STATUS
+    // ==============================
+    window.onload = function() {
+      let savedUsername = localStorage.getItem("savedUsername");
+      let savedPassword = localStorage.getItem("savedPassword");
+
+      // If no account created yet, show signup
+      if (!savedUsername || !savedPassword) {
+        showSignup();
+      } 
+      else {
+        // If already logged in
+        if (localStorage.getItem("isLoggedIn") === "true") {
+          showQuizForm();
+        } else {
+          showLogin();
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
